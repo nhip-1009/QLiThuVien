@@ -1,0 +1,95 @@
+﻿@{
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+    ViewData["Title"] = "Bảng Điều Khiển Quản Trị";
+}
+
+<div class="container-fluid px-4">
+    <h2 class="mt-4"><i class="fa-solid fa-gauge-high me-2"></i>Bảng Điều Khiển</h2>
+    <hr />
+
+    <!-- Hàng các ô thống kê (Cards) -->
+    <div class="row">
+        <!-- Tổng Sách -->
+        <div class="col-xl-3 col-md-6">
+            <div class="card bg-primary text-white mb-4 shadow-sm border-0">
+                <div class="card-body d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="small text-white-50 text-uppercase fw-bold">Tổng Sách</div>
+                        <div class="display-6 fw-bold">@ViewBag.TongSach</div>
+                    </div>
+                    <i class="fa-solid fa-book fa-3x opacity-50"></i>
+                </div>
+                <div class="card-footer d-flex align-items-center justify-content-between small bg-dark bg-opacity-10 border-0">
+                    <a class="text-white stretched-link" href="/QuanLy/Sach">Xem chi tiết</a>
+                    <div class="text-white"><i class="fas fa-angle-right"></i></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Độc Giả -->
+        <div class="col-xl-3 col-md-6">
+            <div class="card bg-success text-white mb-4 shadow-sm border-0">
+                <div class="card-body d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="small text-white-50 text-uppercase fw-bold">Độc Giả</div>
+                        <div class="display-6 fw-bold">@ViewBag.DocGia</div>
+                    </div>
+                    <i class="fa-solid fa-users fa-3x opacity-50"></i>
+                </div>
+                <div class="card-footer d-flex align-items-center justify-content-between small bg-dark bg-opacity-10 border-0">
+                    <a class="text-white stretched-link" href="#">Xem chi tiết</a>
+                    <div class="text-white"><i class="fas fa-angle-right"></i></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Phiếu Mượn -->
+        <div class="col-xl-3 col-md-6">
+            <div class="card bg-warning text-white mb-4 shadow-sm border-0">
+                <div class="card-body d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="small text-white-50 text-uppercase fw-bold">Phiếu Mượn</div>
+                        <div class="display-6 fw-bold">@ViewBag.PhieuMuon</div>
+                    </div>
+                    <i class="fa-solid fa-clipboard-check fa-3x opacity-50"></i>
+                </div>
+                <div class="card-footer d-flex align-items-center justify-content-between small bg-dark bg-opacity-10 border-0">
+                    <a class="text-white stretched-link" href="#">Xem chi tiết</a>
+                    <div class="text-white"><i class="fas fa-angle-right"></i></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sách Đang Mượn -->
+        <div class="col-xl-3 col-md-6">
+            <div class="card bg-info text-white mb-4 shadow-sm border-0">
+                <div class="card-body d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="small text-white-50 text-uppercase fw-bold">Sách Đang Mượn</div>
+                        <div class="display-6 fw-bold">@ViewBag.DangMuon</div>
+                    </div>
+                    <i class="fa-solid fa-bookmark fa-3x opacity-50"></i>
+                </div>
+                <div class="card-footer d-flex align-items-center justify-content-between small bg-dark bg-opacity-10 border-0">
+                    <a class="text-white stretched-link" href="#">Xem chi tiết</a>
+                    <div class="text-white"><i class="fas fa-angle-right"></i></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hàng chứa Biểu đồ hoặc Danh sách mới nhất (Nếu cần giống image_fdc181.jpg) -->
+    <div class="row mt-2">
+        <div class="col-lg-12">
+            <div class="card mb-4 shadow-sm">
+                <div class="card-header bg-light">
+                    <i class="fas fa-table me-1"></i>
+                    Thông báo mới nhất
+                </div>
+                <div class="card-body">
+                    <p class="text-muted text-center">Chào mừng Admin đã quay trở lại hệ thống quản lý thư viện!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

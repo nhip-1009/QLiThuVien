@@ -1,0 +1,43 @@
+﻿@{
+    ViewData["Title"] = "Đăng Ký";
+}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white text-center">
+                    <h3>ĐĂNG KÝ</h3>
+                </div>
+                <div class="card-body">
+                    
+                    @*  *@
+                    @if (TempData["Message"] != null)
+                    {
+                        <div class="alert alert-@TempData["MessageType"] alert-dismissible fade show" role="alert">
+                            @TempData["Message"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    }
+
+                    <form asp-action="DangKy" method="post">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Họ và tên</label>
+                            <input name="HoTen" class="form-control" placeholder="Nhập họ tên" required />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Email</label>
+                            <input name="Email" type="email" class="form-control" placeholder="example@gmail.com" required />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Mật khẩu</label>
+                            <input name="MatKhau" type="password" class="form-control" placeholder="Nhập mật khẩu" required />
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-success">Đăng Ký Ngay</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,145 @@
+﻿@{
+    ViewData["Title"] = "Trang Chủ Thư Viện";
+}
+
+<section id="hero" class="hero section py-4">
+    <div class="container text-center" data-aos="fade-up">
+        <h2 style="color: #245cc1; font-weight: bold; font-size: 30px;">HỆ THỐNG QUẢN LÝ THƯ VIỆN</h2>
+        <p class="text-muted">Khám phá kho tàng kiến thức bất tận</p>
+    </div>
+</section>
+
+<div class="container mt-2">
+    <div class="row">
+  
+        <div class="col-lg-3" data-aos="fade-up">
+          
+            <div class="card mb-3 border-0 shadow-sm rounded-3">
+                <div class="card-header bg-white border-0 py-3">
+                    <h6 class="mb-0 fw-bold" style="color: #245cc1;"><i class="bi bi-person-circle me-2"></i>Tác Giả</h6>
+                </div>
+                <div class="list-group list-group-flush px-2 pb-3">
+                    <a href="#" class="list-group-item list-group-item-action border-0 d-flex justify-content-between align-items-center rounded-2">
+                        Đoàn Giỏi <span class="badge bg-info rounded-pill">2</span>
+                    </a>
+                    <a href="#" class="list-group-item list-group-item-action border-0 d-flex justify-content-between align-items-center rounded-2">
+                        Nam Cao <span class="badge bg-info rounded-pill">1</span>
+                    </a>
+                    <a href="#" class="list-group-item list-group-item-action border-0 d-flex justify-content-between align-items-center rounded-2">
+                        Nguyễn Du <span class="badge bg-info rounded-pill">1</span>
+                    </a>
+                </div>
+            </div>
+            <div class="card mb-3 border-0 shadow-sm rounded-3">
+                <div class="card-header bg-white border-0 py-3">
+                    <h6 class="mb-0 fw-bold" style="color: #245cc1;"><i class="bi bi-tags-fill me-2"></i>Thể Loại</h6>
+                </div>
+                <div class="list-group list-group-flush px-2 pb-3">
+                    <a href="#" class="list-group-item list-group-item-action border-0 d-flex justify-content-between align-items-center rounded-2">
+                        Tiểu thuyết <span class="badge bg-info rounded-pill">4</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="card border-0 shadow-sm rounded-3">
+                <div class="card-header bg-white border-0 py-3">
+                    <h6 class="mb-0 fw-bold" style="color: #245cc1;"><i class="bi bi-trophy-fill me-2"></i>Top 10 Sách Mượn Nhiều Nhất</h6>
+                </div>
+                <div class="list-group list-group-flush px-2">
+                    <!-- Item 1 -->
+                    <div class="list-group-item border-0 d-flex align-items-center mb-2 bg-light rounded-3">
+                        <span class="badge bg-warning text-dark me-3">1</span>
+                        <div>
+                            <div class="fw-bold small">Truyện Kiều (Tái Bản 2023)</div>
+                            <small class="text-muted"><i class="bi bi-journal-check"></i> 1 lần mượn</small>
+                        </div>
+                    </div>
+                    <!-- Item 2 -->
+                    <div class="list-group-item border-0 d-flex align-items-center mb-2 bg-light rounded-3">
+                        <span class="badge bg-warning text-dark me-3">2</span>
+                        <div>
+                            <div class="fw-bold small">Cuộc Truy Tâm Kho Vũ Khí...</div>
+                            <small class="text-muted">Chưa có lượt mượn</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-3">
+                    <button class="btn btn-primary btn-sm w-100 rounded-pill"><i class="bi bi-grid-3x3-gap me-1"></i> Xem Tất Cả Sách</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. CỘT BÊN PHẢI: DANH SÁCH SÁCH -->
+        <div class="col-lg-9" data-aos="fade-up" data-aos-delay="100">
+            <div class="row" id="book-list">
+                
+                <!-- Mẫu Cuốn Sách 1 -->
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow-sm border-0 rounded-4 overflow-hidden pt-2" style="background: linear-gradient(to bottom, #9b87f5 5px, white 5px);">
+                        <!-- Vùng chứa ảnh (để trống cho bạn tự thêm) -->
+                        <div class="text-center p-3">
+                            <div style="height: 180px; background-color: #f0f2f5;" class="rounded-3 d-flex align-items-center justify-content-center text-muted">
+                                <i class="bi bi-image" style="font-size: 2rem;"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="card-body">
+                            <h6 class="fw-bold mb-3">Cuộc Truy Tâm Kho Vũ Khí (Tái Bản 2025)</h6>
+                            
+                            <div class="mb-2">
+                                <small class="text-muted d-block mb-1">Tác giả:</small>
+                                <span class="badge bg-primary px-3 rounded-pill">Đoàn Giỏi</span>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <small class="text-muted d-block mb-1">Loại:</small>
+                                <span class="badge bg-info px-3 rounded-pill">Tiểu thuyết</span>
+                            </div>
+                            
+                            <div class="text-success small mb-3 fw-bold">
+                                <i class="bi bi-check-circle-fill"></i> Còn 20 cuốn
+                            </div>
+                            
+                            <!-- Nút bấm chức năng -->
+                            <div class="d-grid gap-2">
+                                <button class="btn btn-primary btn-sm rounded-pill py-2"><i class="bi bi-eye"></i> Xem Chi Tiết</button>
+                                <button class="btn btn-success btn-sm rounded-pill py-2" style="background-color: #00816a;"><i class="bi bi-cart-plus"></i> Đăng Nhập Để Mượn</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mẫu Cuốn Sách 2 -->
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow-sm border-0 rounded-4 overflow-hidden pt-2" style="background: linear-gradient(to bottom, #9b87f5 5px, white 5px);">
+                        <div class="text-center p-3">
+                            <div style="height: 180px; background-color: #f0f2f5;" class="rounded-3 d-flex align-items-center justify-content-center text-muted">
+                                <i class="bi bi-image" style="font-size: 2rem;"></i>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="fw-bold mb-3">Nam Cao - Lão Hạc (Tái Bản)</h6>
+                            <div class="mb-2">
+                                <small class="text-muted d-block mb-1">Tác giả:</small>
+                                <span class="badge bg-primary px-3 rounded-pill">Nam Cao</span>
+                            </div>
+                            <div class="mb-3">
+                                <small class="text-muted d-block mb-1">Loại:</small>
+                                <span class="badge bg-info px-3 rounded-pill">Tiểu thuyết</span>
+                            </div>
+                            <div class="text-success small mb-3 fw-bold">
+                                <i class="bi bi-check-circle-fill"></i> Còn 20 cuốn
+                            </div>
+                            <div class="d-grid gap-2">
+                                <button class="btn btn-primary btn-sm rounded-pill py-2"><i class="bi bi-eye"></i> Xem Chi Tiết</button>
+                                <button class="btn btn-success btn-sm rounded-pill py-2" style="background-color: #00816a;"><i class="bi bi-cart-plus"></i> Đăng Nhập Để Mượn</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>

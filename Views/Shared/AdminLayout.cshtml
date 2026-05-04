@@ -1,0 +1,136 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin - Quản Lý Thư Viện</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    
+    <style>
+        body { overflow-x: hidden; background: #f4f6f9; }
+        #wrapper { display: flex; width: 100%; }
+        #sidebar-wrapper {
+            min-height: 100vh;
+            width: 260px;
+            background: #2c3136; 
+            transition: all 0.3s;
+            flex-shrink: 0;
+        }
+        
+        .sidebar-heading {
+            padding: 20px;
+            color: #ffffff;
+            font-weight: bold;
+            font-size: 1.2rem;
+            border-bottom: 1px solid #4b545c;
+            background: #1e2225;
+        }
+
+        .list-group-item {
+            background: none !important;
+            color: #c2c7d0 !important;
+            border: none !important;
+            padding: 12px 20px !important;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .list-group-item i { margin-right: 12px; width: 20px; text-align: center; }
+
+        .list-group-item:hover {
+            background: rgba(255,255,255,0.1) !important;
+            color: #fff !important;
+            border-left: 4px solid #3b82f6 !important;
+        }
+
+        .section-title {
+            padding: 15px 20px 5px;
+            font-size: 0.75rem;
+            color: #6c757d;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        #page-content-wrapper { width: 100%; overflow-y: auto; }
+        .top-nav { background: #fff; padding: 15px 30px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+    </style>
+</head>
+<body>
+    <div id="wrapper">
+        <!-- Sidebar -->
+        <div id="sidebar-wrapper">
+            <div class="sidebar-heading text-center">
+                <i class="fa-solid fa-user-shield me-2"></i>QUẢN TRỊ
+            </div>
+            <div class="list-group list-group-flush">
+                <!-- SỬA TẠI ĐÂY: Trỏ về QuanLy/Index để hiện Bảng điều khiển -->
+                <a href="@Url.Action("Index", "QuanLy")" class="list-group-item">
+                    <i class="fa-solid fa-gauge-high"></i> Bảng điều khiển
+                </a>
+
+                <div class="section-title">Kho Sách</div>
+                <a href="@Url.Action("Index", "Sach")" class="list-group-item">
+                    <i class="fa-solid fa-book"></i> Quản lý Sách
+                </a>
+
+                <div class="section-title">Nghiệp Vụ</div>
+                <a href="@Url.Action("Index", "DatMuon")" class="list-group-item">
+                    <i class="fa-solid fa-clock"></i> Đặt mượn sách
+                </a>
+                <a href="@Url.Action("Index", "PhieuMuon")" class="list-group-item">
+                    <i class="fa-solid fa-file-export"></i> Mượn sách
+                </a>
+                <a href="@Url.Action("Index", "PhieuTra")" class="list-group-item">
+                    <i class="fa-solid fa-file-import"></i> Trả sách
+                </a>
+                <a href="@Url.Action("Index", "Phat")" class="list-group-item text-warning">
+                    <i class="fa-solid fa-triangle-exclamation"></i> Quản lý Phạt
+                </a>
+
+                <div class="section-title">Hệ thống</div>
+                <a href="@Url.Action("Index", "NguoiDung")" class="list-group-item">
+                    <i class="fa-solid fa-user-gear"></i> Tài khoản người dùng
+                </a>
+                
+                <hr class="text-secondary mx-3">
+                <a href="@Url.Action("Index", "Home")" class="list-group-item text-info">
+                    <i class="fa-solid fa-circle-arrow-left"></i> Về Trang Chủ
+                </a>
+            </div>
+        </div>
+
+        <!-- Nội dung bên phải -->
+        <div id="page-content-wrapper">
+            <nav class="top-nav d-flex justify-content-between align-items-center">
+                <button class="btn border-0" id="menu-toggle">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div>
+                    <span class="me-3">Xin chào: <strong>@TempData["UserName"]</strong></span>
+                    <!-- Nút Đăng xuất trỏ về trang đăng nhập -->
+                    <a href="@Url.Action("DangNhap", "Home")" class="btn btn-sm btn-outline-danger">
+                        <i class="fa-solid fa-right-from-bracket"></i> Đăng xuất
+                    </a>
+                </div>
+            </nav>
+
+            <div class="p-4">
+                <!-- NƠI HIỂN THỊ NỘI DUNG CỦA BẢNG ĐIỀU KHIỂN -->
+                @RenderBody()
+            </div>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        $("#menu-toggle").click(function(e) {
+            e.preventDefault();
+            $("#sidebar-wrapper").toggle();
+        });
+    </script>
+</body>
+</html>
